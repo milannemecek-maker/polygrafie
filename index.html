@@ -190,6 +190,8 @@ footer.wrap { padding-top: 2.5rem; font-size: .85rem; color: var(--muted); }
 
 <div class="tabs-bar">
   <nav class="wrap tabs" aria-label="Cvičení">
+    <a class="tab" href="#chyba2" data-view="chyba2">Najdi chybu 2</a>
+    <a class="tab" href="#zkouska" data-view="zkouska">Zkušební test</a>
     <a class="tab" href="#test" data-view="test">Krátký test</a>
     <a class="tab" href="#chyba" data-view="chyba">Najdi chybu</a>
     <a class="tab" href="#poznej" data-view="poznej">Poznej tiskovinu</a>
@@ -265,6 +267,37 @@ footer.wrap { padding-top: 2.5rem; font-size: .85rem; color: var(--muted); }
       </div>
       <div id="sestavSolution" hidden style="display:flex;flex-direction:column;gap:1rem"></div>
     </div>
+  </section>
+
+  <!-- NAJDI CHYBU 2 -->
+  <section id="view-chyba2" data-view-panel="chyba2" hidden>
+    <div class="intro">
+      <h2>Najdi chybu ve specifikaci 2</h2>
+      <div class="meta"><span class="pill">15 minut</span><span class="pill soft">ve dvojicích</span></div>
+      <p>Šest nových specifikací, v každé je jedna chyba. Napište, co je špatně, a teprve potom si zobrazte řešení.</p>
+      <p class="sub-title">Na co se dívat</p>
+      <ol class="check-list">
+        <li>Je formát zapsaný podle pravidel?</li>
+        <li>Sedí počet stran k vazbě?</li>
+        <li>Odpovídá zápis barevnosti počtu barev?</li>
+      </ol>
+    </div>
+    <div id="chyba2Body" style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1.25rem"></div>
+  </section>
+
+  <!-- ZKUŠEBNÍ TEST -->
+  <section id="view-zkouska" data-view-panel="zkouska" hidden>
+    <div class="intro">
+      <h2>Zkušební test před zápočtem</h2>
+      <div class="meta"><span class="pill">20 minut</span><span class="pill soft">samostatně</span><span class="pill soft">nanečisto</span></div>
+      <p>Test má stejný formát jako zápočet. U otázek 1–4 zaškrtněte všechna pravdivá tvrzení, pravdivých může být víc. U otázek 5 a 6 napište odpověď. U otázky 7 sestavte specifikaci tiskoviny, kterou dostanete. Na konci stiskněte Vyhodnotit.</p>
+    </div>
+    <div id="zkBody" style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1.25rem"></div>
+    <div class="btn-row" style="margin-top:1.25rem">
+      <button class="btn" id="zkEval" type="button">Vyhodnotit test</button>
+      <button class="btn ghost" id="zkReset" type="button">Začít znovu</button>
+    </div>
+    <div id="zkResult" class="result" hidden style="margin-top:1rem"></div>
   </section>
 </main>
 
@@ -392,17 +425,6 @@ footer.wrap { padding-top: 2.5rem; font-size: .85rem; color: var(--muted); }
       focus: '6 panelů po 95 mm, tedy 5 lomů na harmoniku. Nenatíraný ofset, z obou stran jen černá: 1/1 (K).' },
     '13': { rows: [['formát', 'rozložený 310 × 210 mm, sklad na 105 × 210 mm (= 2 lomy do sebe)'], ['materiál', '120g Bindakote White'], ['tisk', '4/4'], ['náklad', '300 ks']],
       focus: 'Sklad do sebe: 3 panely, krajní se zahýbá dovnitř, proto bývá o pár milimetrů užší. Potisk z obou stran plnobarevně: 4/4.' }
-  };
-  /* Rezerva pro další cvičení (8. 12. nebo příští rok), na stránce se nezobrazuje. */
-  var SESTAV_REZERVA = {
-    '7': { rows: [['formát', 'rozložený 420 × 525 mm, sklad na 210 × 105 mm (= 1 svislý lom napůl, pak 4 vodorovné lomy na harmoniku)'], ['materiál', '115g KM'], ['tisk', '4/4'], ['náklad', '300 ks']],
-      focus: 'Rozložte a spočítejte panely: 2 sloupce × 5 řad po 210 × 105 mm. Do specifikace patří i pořadí lomů.' },
-    '14': { rows: [['formát', '140 × 125 mm (rozložený 280 × 125 mm)'], ['obálka', '4 strany, 300g KM, tisk 4/4'], ['vnitřek', '36 stran, 135g KM, tisk 4/4'], ['vazba', 'V1'], ['náklad', '500 ks']],
-      focus: 'Obálka je z jiného papíru než vnitřek, proto má vlastní řádek. Celkem 40 stran, dělitelné 4.' },
-    '17': { rows: [['formát', '140 × 160 mm (rozložené 280 × 160 mm)'], ['obálka', '4 strany, 300g ofset, tisk 4/0'], ['vnitřek', '72 stran, z toho 60 stran 1/1 (K) a uprostřed vazby 12 stran 4/4, 100g ofset'], ['vazba', 'V1'], ['náklad', '500 ks']],
-      focus: 'Vnitřek kombinuje černobílé a barevné strany. Obálka je potištěná jen zvenku: 4/0.' },
-    '18': { rows: [['formát', '225 × 300 mm (rozložené 450 × 300 mm)'], ['obálka', '4 strany, 300g ofset + lamino mat 1/0, tisk 4/4'], ['vnitřek', '200 stran, 120g ofset, tisk 4/4'], ['vazba', 'V2'], ['náklad', '1000 ks']],
-      focus: 'Lepená vazba V2. Lamino jen na vnější straně obálky: 1/0.' }
   };
   var SESTAV_TEMPLATE = 'formát: \nmateriál: \ntisk: \nsklad: ';
 
@@ -611,11 +633,224 @@ footer.wrap { padding-top: 2.5rem; font-size: .85rem; color: var(--muted); }
   text.addEventListener('input', function () { if (pick.value) store.set('sestav:text:' + pick.value, text.value); });
   document.getElementById('sestavShow').addEventListener('click', showSestav);
 
+  /* ---------- NAJDI CHYBU 2 (8. 12.) ---------- */
+  var CHYBA2 = [
+    { name: 'Program, brožura V1', rows: [['formát', '148 × 210 mm (rozložené 296 × 210 mm)'], ['rozsah', '30 stran včetně obálky'], ['materiál', '135g KM'], ['tisk', '4/4'], ['vazba', 'V1'], ['náklad', '800 ks']], hl: 1,
+      err: 'U vazby V1 musí být počet stran dělitelný čtyřmi. 30 dělitelné není.',
+      fix: 'rozsah 28 nebo 32 stran včetně obálky' },
+    { name: 'Dvoubarevný leták', rows: [['formát', '210 × 297 mm'], ['materiál', '150g ofset'], ['tisk', '4/4 (Pantone 485 + K)'], ['náklad', '1000 ks']], hl: 2,
+      err: 'Pantone 485 a černá jsou dvě barvy na každé straně, ne čtyři.',
+      fix: 'tisk 2/2 (Pantone 485 + K)' },
+    { name: 'Skládaný leták', rows: [['formát', '99 × 210 mm'], ['materiál', '135g KL'], ['tisk', '4/4'], ['sklad', '2 lomy do sebe'], ['náklad', '3000 ks']], hl: 0,
+      err: 'U skládané tiskoviny uvádíme složený i rozložený formát. Rozložený tu chybí.',
+      fix: 'formát rozložený 297 × 210 mm, sklad na 99 × 210 mm' },
+    { name: 'Plakát', rows: [['formát', '42 × 59,4 cm'], ['materiál', '150g KL'], ['tisk', '4/0'], ['náklad', '150 ks']], hl: 0,
+      err: 'Formát tiskoviny se uvádí vždy v milimetrech.',
+      fix: 'formát 420 × 594 mm' },
+    { name: 'Pohlednice na výšku', rows: [['formát', '148 × 105 mm'], ['materiál', 'pohlednicový karton 330g'], ['tisk', '4/1 (K)'], ['náklad', '300 ks']], hl: 0,
+      err: 'Formát se píše šířka × výška. Pohlednice na výšku je užší než vyšší, zápis 148 × 105 mm je na šířku.',
+      fix: 'formát 105 × 148 mm' },
+    { name: 'Kniha', rows: [['formát', '150 × 210 mm'], ['obálka', '4 strany, 300g KM + lamino mat 1/0'], ['vnitřek', '96 stran, 120g ofset, tisk 1/1 (K)'], ['vazba', 'V8'], ['náklad', '500 ks']], hl: 3,
+      err: 'V8 je knižní vazba s tuhými deskami. Měkká papírová obálka k ní nepatří.',
+      fix: 'buď tuhé desky s vazbou V8, nebo měkká obálka s vazbou V2' }
+  ];
+  (function () {
+    var body = document.getElementById('chyba2Body');
+    CHYBA2.forEach(function (it, i) {
+      var card = el('div', { class: 'card' });
+      card.appendChild(el('div', { class: 'card-head' }, [el('h3', { text: it.name }), el('span', { class: 'num', text: (i + 1) + ' / ' + CHYBA2.length })]));
+      var plain = specTable(it.rows), marked = specTable(it.rows, it.hl);
+      marked.hidden = true;
+      card.appendChild(plain); card.appendChild(marked);
+      var id = 'chybaB' + (i + 1);
+      var ta = el('textarea', { id: id, rows: '3' });
+      card.appendChild(el('label', { class: 'field', for: id }, [document.createTextNode('Co je špatně?'), ta]));
+      bindSave(ta, id);
+      var sol = el('div', { class: 'solution' }, [
+        el('span', { class: 'lbl', text: 'Chyba' }), el('p', { text: it.err }),
+        el('span', { class: 'lbl', text: 'Správně' }), el('p', { class: 'strong', text: it.fix })
+      ]);
+      sol.hidden = true;
+      var btn = el('button', { class: 'btn ghost small-btn', type: 'button', text: 'Ukázat řešení' });
+      btn.addEventListener('click', function () {
+        var show = sol.hidden;
+        sol.hidden = !show; marked.hidden = !show; plain.hidden = show;
+        btn.textContent = show ? 'Skrýt řešení' : 'Ukázat řešení';
+      });
+      card.appendChild(el('div', { class: 'btn-row' }, [btn]));
+      card.appendChild(sol);
+      body.appendChild(card);
+    });
+  })();
+
+  /* ---------- ZKUŠEBNÍ TEST (8. 12.) ---------- */
+  var ZK_MC = [
+    { title: 'Druhy tisku', items: [
+      ['Ofsetový tisk se vyplatí u vyšších nákladů, zhruba od 1000 ks A4.', true],
+      ['Digitální tisk umožňuje personifikaci, třeba jiné jméno na každém kusu.', true],
+      ['Velkoformátový tisk je určený hlavně pro oboustranný tisk.', false, 'Velkoformát je určený pro jednostranný tisk.'],
+      ['Ofsetem lze tisknout CMYK i přímé barvy Pantone.', true],
+      ['Sítotisk dobře zvládá barevné přechody a fotografie.', false, 'Sítotisk tiskne po barvách a barevné přechody neumožňuje.']
+    ]},
+    { title: 'Zušlechťování', items: [
+      ['Lamino tiskovinu chrání a trochu mění barevnost tisku.', true],
+      ['Slepotisk je jiný název pro reliéfní ražbu.', true],
+      ['Pro ražbu je potřeba vyrobit štoček, což stojí peníze i čas.', true],
+      ['Lesklý parciální lak nejvíc vynikne na lesklém podkladu.', false, 'Parciální lak se dává na opačný podklad: lesklý na mat, matný na lesk.'],
+      ['Výsek u malých nákladů lze udělat na plotru, bez raznice.', true]
+    ]},
+    { title: 'Tisková data', items: [
+      ['Tisková data se do tiskárny posílají ve formátu PDF.', true],
+      ['Obrázky v tiskových datech mají mít rozlišení 300 dpi.', true],
+      ['Obrázky v tiskových datech mají být v barevném modelu RGB.', false, 'Tisková data mají být v CMYK. RGB je pro obrazovky.'],
+      ['Spadávka je přesah grafiky o 3–5 mm přes okraj čistého formátu.', true],
+      ['Důležité texty mohou být těsně u ořezu, řez je přesný.', false, 'Texty a loga patří do bezpečné zóny, 3–5 mm od ořezu.']
+    ]},
+    { title: 'Komunikace s tiskárnou', items: [
+      ['Pro první výběr tiskárny stačí kalkulace jedné varianty od dvou až pěti tiskáren.', true],
+      ['Ceny stejné zakázky se mezi tiskárnami liší nejvýš o pár procent.', false, 'Ceny se liší i několikanásobně, proto se vyplatí poptat víc tiskáren.'],
+      ['Harmonogram výroby je dobré domluvit s tiskárnou předem.', true],
+      ['Do objednávky pište co nejméně, zbytek si tiskárna domyslí.', false, 'Do objednávky raději víc než míň. Co v ní není, tiskárna nevyrobí.'],
+      ['Při reklamaci je potřeba zjistit, kde chyba vznikla: u tiskárny, u grafika, nebo u vás.', true]
+    ]}
+  ];
+  var ZK_GUESS = [
+    { name: 'Tiskovina A', rows: [['formát', '210 × 297 mm'], ['materiál', '190g ofset'], ['tisk', '4/4'], ['zušlechtění', '4× vodorovná a 1× svislá perforace'], ['náklad', '6000 ks']], answer: 'Vstupenky na archu: perforace rozdělí arch na jednotlivé vstupenky.' },
+    { name: 'Tiskovina B', rows: [['formát', '4000 × 2000 mm'], ['materiál', 'mesh'], ['tisk', '4/0'], ['kompletace', 'zpevněné okraje a oka'], ['náklad', '1 ks']], answer: 'Banner (plachta): velký formát, jeden kus, oka na zavěšení.' }
+  ];
+  var ZK_ERR = [
+    { name: 'Plakát', rows: [['formát', '420 × 594 mm'], ['materiál', '150g KL'], ['tisk', '4/0 (RGB)'], ['náklad', '200 ks']], answer: 'RGB je barevný model obrazovek. Tiskne se CMYKem: tisk 4/0 (CMYK).' },
+    { name: 'Program', rows: [['formát', '150 × 240 mm (rozložené 300 × 240 mm)'], ['obálka', '4 strany, 250g KM + lamino mat 1/0, tisk 4/4'], ['vnitřek', '28 stran, 135g KM, tisk 4/4'], ['vazba', 'V2 šitá drátem'], ['náklad', '300 ks']], answer: 'V2 je lepená vazba. Šitá drátem je V1.' }
+  ];
+  (function () {
+    var body = document.getElementById('zkBody');
+    var result = document.getElementById('zkResult');
+    var mc = [], texts = [];
+    ZK_MC.forEach(function (q, qi) {
+      var card = el('div', { class: 'card' });
+      card.appendChild(el('div', { class: 'card-head' }, [el('h3', { text: (qi + 1) + ' · ' + q.title }), el('span', { class: 'num', text: 'vyberte pravdivá' })]));
+      var list = el('div', { class: 'statements' });
+      q.items.forEach(function (s, si) {
+        var id = 'zk' + (qi + 1) + letters[si];
+        var input = el('input', { type: 'checkbox', id: id });
+        var lab = el('label', { class: 'stmt', for: id });
+        lab.appendChild(input);
+        lab.appendChild(el('span', { html: '<span class="letter">' + letters[si] + ')</span>' }, [document.createTextNode(s[0])]));
+        var verdict = el('span', { class: 'verdict' }); verdict.hidden = true;
+        lab.appendChild(verdict);
+        list.appendChild(lab);
+        bindSave(input, 'zk:' + id);
+        mc.push({ input: input, row: lab, verdict: verdict, ok: s[1], why: s[2] });
+      });
+      card.appendChild(list);
+      body.appendChild(card);
+    });
+    function block(title, data, prompt, prefix) {
+      var card = el('div', { class: 'card' });
+      card.appendChild(el('div', { class: 'card-head' }, [el('h3', { text: title }), el('span', { class: 'num', text: 'napište' })]));
+      data.forEach(function (it, i) {
+        var id = prefix + (i + 1);
+        var sub = el('div', { class: 'sub-item' });
+        sub.appendChild(el('p', { class: 'sub-title', text: it.name }));
+        sub.appendChild(specTable(it.rows));
+        var input = el('input', { type: 'text', id: id, autocomplete: 'off' });
+        sub.appendChild(el('label', { class: 'field', for: id }, [document.createTextNode(prompt), input]));
+        var sol = el('div', { class: 'solution' }, [el('span', { class: 'lbl', text: 'Vzorová odpověď' }), el('p', { class: 'strong', text: it.answer })]);
+        sol.hidden = true;
+        sub.appendChild(sol);
+        bindSave(input, 'zk:' + id);
+        texts.push({ input: input, sol: sol });
+        card.appendChild(sub);
+      });
+      body.appendChild(card);
+    }
+    block('5 · Odhadni tiskovinu', ZK_GUESS, 'Jedná se o', 'zk5');
+    block('6 · Najdi chybu', ZK_ERR, 'Co je špatně?', 'zk6');
+
+    var TEMPLATE = 'formát: \nrozsah: \nobálka: \nvnitřek: \nvazba: ';
+    var CHECK7 = [
+      'Formát složený i rozložený, v mm, šířka × výška',
+      'Rozsah ve stranách (u V1 dělitelný 4)',
+      'Obálka a vnitřek na samostatných řádcích, pokud je obálka z jiného papíru',
+      'Materiál: druh papíru a gramáž (stačí odhadem)',
+      'Barevnost obálky i vnitřku',
+      'Vazba',
+      'Zušlechtění, pokud ho tiskovina má (u V2 lamino jen zvenku, 1/0)'
+    ];
+    var card = el('div', { class: 'card' });
+    card.appendChild(el('div', { class: 'card-head' }, [el('h3', { text: '7 · Sestav specifikaci' }), el('span', { class: 'num', text: 'z tiskoviny' })]));
+    card.appendChild(el('p', { text: 'Napište číslo brožury, kterou jste dostali, a zapište její specifikaci. Gramáž stačí odhadem, náklad nevyplňujte. Po vyhodnocení si ji zkontrolujte podle seznamu.' }));
+    var num7 = el('input', { type: 'text', id: 'zk7num', inputmode: 'numeric', autocomplete: 'off', class: 'short', placeholder: 'č.' });
+    card.appendChild(el('label', { class: 'field', for: 'zk7num' }, [document.createTextNode('Číslo vaší tiskoviny'), num7]));
+    bindSave(num7, 'zk:zk7num');
+    var text = el('textarea', { id: 'zkText', rows: '7' });
+    card.appendChild(el('label', { class: 'field', for: 'zkText' }, [document.createTextNode('Vaše specifikace'), text]));
+    var saved7 = store.get('zk:text7');
+    text.value = saved7 !== null ? saved7 : TEMPLATE;
+    text.addEventListener('input', function () { store.set('zk:text7', text.value); });
+    var sestavSol = el('div', { class: 'self-check' }); sestavSol.hidden = true;
+    sestavSol.appendChild(el('p', { class: 'sub-title', text: 'Co má mít specifikace brožury? Zaškrtněte, co máte.' }));
+    var count7 = el('p', { class: 'note' });
+    var boxes7 = CHECK7.map(function (c, i) {
+      var id = 'zk7c' + i;
+      var cb = el('input', { type: 'checkbox', id: id });
+      bindSave(cb, 'zk:' + id);
+      cb.addEventListener('change', upd7);
+      sestavSol.appendChild(el('label', { for: id }, [cb, document.createTextNode(c)]));
+      return cb;
+    });
+    function upd7() { count7.textContent = 'Máte ' + boxes7.filter(function (b) { return b.checked; }).length + ' z ' + boxes7.length + '. Správnost specifikace projdeme společně.'; }
+    sestavSol.appendChild(count7); upd7();
+    card.appendChild(sestavSol);
+    body.appendChild(card);
+    function showSestavSol() { sestavSol.hidden = false; }
+    function evalZk() {
+      var good = 0;
+      mc.forEach(function (m) {
+        var right = m.input.checked === m.ok;
+        if (right) good++;
+        m.row.classList.toggle('res-ok', right);
+        m.row.classList.toggle('res-bad', !right);
+        m.verdict.innerHTML = '';
+        var b = document.createElement('b'); b.textContent = right ? 'Správně.' : 'Chyba.';
+        m.verdict.appendChild(b);
+        m.verdict.appendChild(document.createTextNode(m.ok ? 'Tvrzení je pravdivé.' : ('Tvrzení je nepravdivé. ' + (m.why || ''))));
+        m.verdict.hidden = false;
+        m.input.disabled = true;
+      });
+      texts.forEach(function (t) { t.sol.hidden = false; });
+      showSestavSol();
+      result.innerHTML = '';
+      result.appendChild(el('span', { class: 'big-num', text: good + ' z ' + mc.length }));
+      result.appendChild(el('p', { text: 'správně posouzených tvrzení v otázkách 1–4. U otázek 5 a 6 porovnejte své odpovědi se vzorovými, u otázky 7 projděte kontrolní seznam.' }));
+      result.hidden = false;
+      store.set('zk:done', '1');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function resetZk() {
+      mc.forEach(function (m) {
+        m.input.checked = false; m.input.disabled = false;
+        m.row.classList.remove('res-ok', 'res-bad'); m.verdict.hidden = true;
+        store.del('zk:' + m.input.id);
+      });
+      texts.forEach(function (t) { t.input.value = ''; t.sol.hidden = true; store.del('zk:' + t.input.id); });
+      num7.value = ''; store.del('zk:zk7num');
+      text.value = TEMPLATE; store.del('zk:text7');
+      boxes7.forEach(function (cb) { cb.checked = false; store.del('zk:' + cb.id); }); upd7();
+      sestavSol.hidden = true;
+      result.hidden = true; store.del('zk:done');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('zkEval').addEventListener('click', evalZk);
+    document.getElementById('zkReset').addEventListener('click', resetZk);
+    if (store.get('zk:done') === '1') evalZk();
+  })();
+
   /* ---------- ZÁLOŽKY A PÍSMO ---------- */
-  var views = ['test', 'chyba', 'poznej', 'sestav'];
+  var views = ['test', 'chyba', 'poznej', 'sestav', 'chyba2', 'zkouska'];
   function route() {
     var h = (location.hash || '').replace('#', '');
-    if (views.indexOf(h) < 0) h = 'test';
+    if (views.indexOf(h) < 0) h = 'chyba2';
     views.forEach(function (v) {
       document.querySelector('[data-view-panel="' + v + '"]').hidden = v !== h;
       var t = document.querySelector('.tab[data-view="' + v + '"]');
